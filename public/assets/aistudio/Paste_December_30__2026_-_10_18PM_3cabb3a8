@@ -1,0 +1,592 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brief-Ready — Grounded Technical Scoping</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'confirmed-forest': '#1B5E3A',
+        'on-confirmed-forest': '#F4F1EA',
+        'ambiguous-ochre': '#9A5B13',
+        'on-ambiguous-ochre': '#F4F1EA',
+        'missing-crimson': '#9E2A2B',
+        'on-missing-crimson': '#F4F1EA',
+        'paper-secondary': '#EAE5DA',
+        'paper-elevated': '#FBF9F5',
+        'cinema-viewport': '#11100E',
+        'light-primary': '#141311',
+        'light-on-primary': '#F4F1EA',
+        'light-surface': '#F4F1EA',
+        'light-on-surface': '#141311',
+        'light-on-surface-muted': '#57534E',
+        'light-surface-container': '#EAE5DA',
+        'light-surface-container-high': '#FBF9F5',
+        'light-outline': '#D4CEC2',
+        'dark-primary': '#EDE8DF',
+        'dark-on-primary': '#0C0B0A',
+        'dark-surface': '#0C0B0A',
+        'dark-on-surface': '#EDE8DF',
+        'dark-on-surface-muted': '#9A958C',
+        'dark-surface-container': '#11100E',
+        'dark-surface-container-high': '#1B1917',
+        'dark-outline': '#272522',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'act-padding': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '92px', letterSpacing: '-3px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['64px', { lineHeight: '64px', letterSpacing: '-2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '42px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'plate-tilt': '180ms',
+        'act-reveal': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'plate-tilt': '0ms',
+        'act-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'plate-tilt': 'cubic-bezier(0.2, 0, 0, 1)',
+        'act-reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    .liquid-stage { will-change: filter, transform; }
+    .depth-plate-container { perspective: 1200px; }
+    .depth-plate { transform-style: preserve-3d; transition: transform 180ms cubic-bezier(0.2, 0, 0, 1); }
+    .depth-layer-1 { transform: translateZ(18px); }
+    .depth-layer-2 { transform: translateZ(36px); }
+    .depth-layer-3 { transform: translateZ(54px); }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <!-- Inline SVG Filters: Liquid Scroll Distortion & Venom Gooey Metaball -->
+  <svg class="hidden" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-scroll-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence id="liquid-turbulence" type="fractalNoise" baseFrequency="0.008 0.015" numOctaves="2" seed="7" result="noise"></feTurbulence>
+        <feDisplacementMap id="liquid-displacement" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="venom-goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"></feGaussianBlur>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"></feColorMatrix>
+        <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top Minimal Floating Utility Header -->
+  <header class="fixed top-gutter-md left-1/2 -translate-x-1/2 z-50 w-max max-w-[94vw]">
+    <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg px-gutter-md py-gutter-xs bg-dark-surface-container border border-dark-outline rounded-full">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Engine active" class="inline-block w-2 h-2 rounded-full bg-confirmed-forest shrink-0"></span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tracking-wide whitespace-nowrap">BRIEF-READY · 0% HALLUCINATION</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-gutter-lg border-l border-dark-outline pl-gutter-lg">
+        <a href="#act-audit" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Audit Engine</a>
+        <a href="#act-ascii" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">ASCII Proof</a>
+        <a href="#act-security" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap">Security</a>
+      </div>
+
+      <a href="../workspace-app/BriefReadyWorkspace.html" data-component-id="button-header-workspace" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface font-label text-label-md rounded-full hover:bg-paper-secondary transition-colors duration-state-change whitespace-nowrap">
+        <span data-design-text-token="label-md">Open Workspace</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ACT 1: HERO STAGE (Obsidian Surface #0C0B0A) -->
+    <section id="act-hero" class="relative min-h-[1024px] bg-dark-surface text-dark-on-surface flex flex-col justify-between px-gutter-lg md:px-gutter-xl pt-act-padding pb-gutter-xl overflow-hidden liquid-stage" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Massive Full-Width Muted Background Display Typography -->
+      <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+        <p class="font-display text-display-xl-mobile md:text-display-xl uppercase text-dark-on-surface opacity-10 text-center tracking-tighter leading-none px-gutter-md">
+          NEVER ASSUME SCOPE
+        </p>
+      </div>
+
+      <!-- Top Spacer for Floating Nav -->
+      <div class="h-8"></div>
+
+      <!-- Center Foreground Focal Stage: Particle Portrait / Scope Monolith -->
+      <div class="relative z-10 flex-1 flex items-center justify-center my-gutter-lg">
+        <div class="relative w-full max-w-2xl aspect-[4/3] max-h-[520px] bg-dark-surface-container border border-dark-outline flex items-center justify-center overflow-hidden">
+          <canvas id="particle-canvas" class="w-full h-full block cursor-crosshair" aria-label="Interactive bone-white particle monolith representing grounded scope extraction"></canvas>
+          <!-- Reduced-motion crisp vector silhouette fallback -->
+          <svg id="particle-fallback" class="hidden w-64 h-64 text-dark-on-surface opacity-85" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="100" cy="68" r="32" stroke-dasharray="2 3"></circle>
+            <path d="M52 172 C52 128, 148 128, 148 172" stroke-dasharray="2 3"></path>
+            <line x1="36" y1="100" x2="164" y2="100" stroke-opacity="0.4"></line>
+            <line x1="100" y1="20" x2="100" y2="180" stroke-opacity="0.4"></line>
+          </svg>
+          <div class="pointer-events-none absolute top-gutter-md left-gutter-md flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-on-surface-muted uppercase">KIN-FIELD · 3,200 NODES</span>
+          </div>
+          <div class="pointer-events-none absolute bottom-gutter-md right-gutter-md">
+            <span class="font-mono text-mono-sm text-dark-on-surface-muted uppercase">MOVE CURSOR TO PERTURB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Manifest & Mono Scroll Cue -->
+      <div class="relative z-10 max-w-7xl w-full mx-auto flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pt-gutter-md border-t border-dark-outline">
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface max-w-md text-pretty">
+          Brief-Ready reads between client lines. It quotes what was said—and flags what wasn&#39;t.
+        </p>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted uppercase tabular-nums">[01 / 05] SCROLL TO DISSOLVE ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: THE GROUNDED SCOPING SHOWCASE (Warm Archival Paper #F4F1EA) -->
+    <section id="act-ascii" class="bg-light-surface text-light-on-surface py-act-padding px-gutter-lg md:px-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+        <!-- Classic Newspaper / Editorial Masthead Top Double-Rule Hairline -->
+        <div class="border-y-2 border-light-primary py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface uppercase font-medium">BRIEF-READY SPEC</span>
+          <span id="ascii-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface uppercase tabular-nums">EVERY REQUIREMENT QUOTED · 03/12</span>
+        </div>
+
+        <!-- Full-Width Dark Matte Charcoal Viewport (#11100E) -->
+        <div class="relative bg-cinema-viewport text-dark-on-surface border border-light-primary p-gutter-lg md:p-gutter-xl min-h-[460px] flex flex-col justify-between overflow-hidden">
+          <!-- Top-Left Bold Condensed Title & Pinned Callout -->
+          <div class="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-gutter-lg">
+            <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-dark-on-surface uppercase">EVERY GAP EXPOSED</h2>
+
+            <!-- Pinned Warm-Paper Callout Label Anchored by 1px Vertical Leader Line -->
+            <div class="flex flex-col items-start md:items-end">
+              <div class="bg-light-surface text-light-on-surface border border-light-primary px-gutter-md py-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">4 ambiguities flagged before line 1 of code</span>
+              </div>
+              <div class="w-px h-10 bg-dark-on-surface-muted md:mr-8 ml-8 md:ml-0"></div>
+            </div>
+          </div>
+
+          <!-- Live Procedural ASCII Viewport -->
+          <div class="my-gutter-md overflow-x-auto">
+            <pre id="ascii-stage" class="font-mono text-mono-md leading-tight text-dark-on-surface select-none whitespace-pre" aria-label="Procedural ASCII visualization of tangled client messages resolving into a 6-pillar architectural blueprint"></pre>
+          </div>
+
+          <!-- Bottom Telemetry Strip inside Charcoal Viewport -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-dark-outline">
+            <span class="font-mono text-mono-sm text-dark-on-surface-muted uppercase">24FPS PROCEDURAL ENGINE · ZERO EXTERNAL VIDEO</span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-confirmed-forest text-on-confirmed-forest font-mono text-mono-sm uppercase">6 PILLARS VERIFIED</span>
+          </div>
+        </div>
+
+        <!-- Editorial Footer Row Directly Beneath Viewport -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg pt-gutter-sm">
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted max-w-2xl text-pretty">
+            One vague line like &#39;build a modern site quickly&#39; causes weeks of unpaid rework. Brief-Ready isolates facts verbatim.
+          </p>
+          <a href="../workspace-app/BriefReadyWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary font-label text-label-lg rounded-none border border-light-primary hover:bg-light-on-surface-muted transition-colors duration-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-lg">INSPECT LIVE ENGINE -&gt;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: TACTILE 3D DEPTH PARALLAX SPECIFICATION PLATE (Dark Obsidian #0C0B0A) -->
+    <section id="act-audit" class="bg-dark-surface text-dark-on-surface py-act-padding px-gutter-lg md:px-gutter-xl border-t border-dark-outline">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left 40% (5 cols): 4 Grounded Buckets Separated by 1px Horizontal Rules -->
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="pb-gutter-lg border-b border-dark-outline">
+            <span class="font-mono text-mono-sm text-dark-on-surface-muted uppercase">[03 / 05] VERIFICATION ARCHITECTURE</span>
+            <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-dark-on-surface uppercase mt-gutter-sm">THE 4 GROUNDED BUCKETS</h2>
+          </div>
+
+          <div class="divide-y divide-dark-outline">
+            <div class="py-gutter-lg flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center px-gutter-xs py-gutter-xs bg-confirmed-forest text-on-confirmed-forest font-mono text-mono-sm tabular-nums shrink-0">01</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Confirmed Verbatim</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Exact client quotes anchored to transcript line numbers with zero paraphrasing.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-lg flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center px-gutter-xs py-gutter-xs bg-ambiguous-ochre text-on-ambiguous-ochre font-mono text-mono-sm tabular-nums shrink-0">02</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Unclear Wording</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Subjective phrases like &#34;modern,&#34; &#34;fast,&#34; or &#34;seamless&#34; isolated for client clarification.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-lg flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center px-gutter-xs py-gutter-xs bg-missing-crimson text-on-missing-crimson font-mono text-mono-sm tabular-nums shrink-0">03</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Missing 6 Pillars</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Unmentioned auth, hosting, data retention, SLA, payments, and handoff requirements.</p>
+              </div>
+            </div>
+
+            <div class="py-gutter-lg flex items-center gap-gutter-md border-b border-dark-outline">
+              <span class="inline-flex items-center justify-center px-gutter-xs py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline font-mono text-mono-sm tabular-nums shrink-0">04</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Refused Assumptions</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted">Scope items Brief-Ready explicitly refuses to invent when the client never asked for them.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 60% (7 cols): Tactile 3D Depth Parallax Specification Plate -->
+        <div class="lg:col-span-7 depth-plate-container">
+          <div id="depth-plate" class="depth-plate relative bg-light-surface text-light-on-surface border border-dark-outline p-gutter-lg md:p-gutter-xl">
+            <!-- Top Telemetry Strip -->
+            <div class="depth-layer-1 flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline">
+              <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">SPEC PLATE · REF-042</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-missing-crimson text-on-missing-crimson font-mono text-mono-sm uppercase">UNVERIFIED</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs bg-confirmed-forest text-on-confirmed-forest font-mono text-mono-sm uppercase">100% VERBATIM</span>
+              </div>
+            </div>
+
+            <!-- Floating Client Brief Excerpt -->
+            <div class="depth-layer-2 my-gutter-lg bg-paper-elevated border border-light-outline p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">SOURCE TRANSCRIPT · LINE 04–09</span>
+                <span class="font-mono text-mono-sm text-confirmed-forest uppercase">VERIFIED QUOTE</span>
+              </div>
+              <blockquote class="font-mono text-mono-md text-light-on-surface border-l-2 border-confirmed-forest pl-gutter-md">
+                &#34;We only need email magic-link login for 12 internal analysts and a PDF export of the weekly audit.&#34;
+              </blockquote>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline">
+                <div class="bg-paper-secondary p-gutter-md border border-light-outline flex flex-col gap-gutter-xs">
+                  <span class="inline-flex w-fit px-gutter-xs py-gutter-xs bg-ambiguous-ochre text-on-ambiguous-ochre font-mono text-mono-sm uppercase">FLAGGED AMBIGUITY</span>
+                  <p class="font-body text-body-sm text-light-on-surface">&#34;Weekly audit&#34; format &amp; timezone unspecified.</p>
+                </div>
+                <div class="bg-paper-secondary p-gutter-md border border-light-outline flex flex-col gap-gutter-xs">
+                  <span class="inline-flex w-fit px-gutter-xs py-gutter-xs bg-missing-crimson text-on-missing-crimson font-mono text-mono-sm uppercase">REFUSED ASSUMPTION</span>
+                  <p class="font-body text-body-sm text-light-on-surface">OAuth, billing, and multi-tenant RBAC excluded.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Depth Callout -->
+            <div class="depth-layer-3 flex items-center justify-between pt-gutter-sm border-t border-light-outline">
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">DAMPED 3D CURSOR PARALLAX</span>
+              <span class="font-mono text-mono-sm text-light-on-surface uppercase tabular-nums">0 HALLUCINATIONS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: THE VENOM ACTION STAGE (Warm Archival Paper #F4F1EA) -->
+    <section id="act-security" class="relative bg-light-surface text-light-on-surface py-act-padding px-gutter-lg md:px-gutter-xl overflow-hidden border-t border-light-outline">
+      <div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-gutter-xl">
+        <!-- Oversized Bold Italicized Condensed Display Headline -->
+        <h2 data-design-text-token="display-xl" class="font-display italic text-display-xl-mobile md:text-display-xl text-light-on-surface uppercase tracking-tighter">
+          START GROUNDED
+        </h2>
+
+        <!-- Venom Magnetic Pill Button Stage -->
+        <div id="venom-stage" class="relative w-full max-w-2xl h-56 flex items-center justify-center">
+          <!-- Gooey SVG Tendrils Layer -->
+          <svg id="venom-svg" class="pointer-events-none absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 640 224" filter="url(#venom-goo)" aria-hidden="true">
+            <rect id="venom-core" x="200" y="84" width="240" height="56" rx="28" fill="#141311"></rect>
+            <path id="tendril-1" d="M240 112 Q210 80 182 68" stroke="#141311" stroke-width="10" stroke-linecap="round" fill="none"></path>
+            <path id="tendril-2" d="M400 112 Q445 78 482 64" stroke="#141311" stroke-width="11" stroke-linecap="round" fill="none"></path>
+            <path id="tendril-3" d="M380 128 Q430 156 468 172" stroke="#141311" stroke-width="8" stroke-linecap="round" fill="none"></path>
+            <circle id="tendril-drop-1" cx="176" cy="64" r="6" fill="#141311"></circle>
+            <circle id="tendril-drop-2" cx="488" cy="60" r="7" fill="#141311"></circle>
+          </svg>
+
+          <!-- Illustrated Cursor Pointer -->
+          <svg id="venom-cursor-icon" class="pointer-events-none absolute right-20 top-8 w-6 h-6 text-light-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 2l15 9-6.5 2-3.5 6.5L4 2z"></path>
+          </svg>
+
+          <!-- Primary Obsidian Pill CTA -->
+          <a id="venom-btn" href="../workspace-app/BriefReadyWorkspace.html" data-component-id="button-pill" data-component-type="button" data-component-variant="primary" class="relative z-10 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md bg-light-primary text-light-on-primary font-label text-label-lg rounded-full border border-light-primary transition-transform duration-state-change active:scale-95">
+            <span data-design-text-token="label-lg">Launch Brief-Ready -&gt;</span>
+          </a>
+        </div>
+
+        <!-- Bottom Refined Italic Editorial Copy -->
+        <p data-design-text-token="body-lg" class="font-body italic text-body-lg text-light-on-surface-muted max-w-xl text-pretty">
+          Zero login walls. Zero OAuth integrations. Client PII scrubbed locally in your browser.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACT 5: MINIMAL EDITORIAL FOOTER -->
+  <footer class="bg-light-surface text-light-on-surface border-t border-light-outline px-gutter-lg md:px-gutter-xl py-gutter-lg">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface uppercase font-medium">BRIEF-READY</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted text-center">Stateless Proxy · Local PII Scrub · Deterministic Verifier</span>
+      <a href="../workspace-app/BriefReadyWorkspace.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface hover:underline">Enter Workspace -&gt;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isSmallScreen = window.innerWidth < 768;
+
+      // 1. Interactive Particle Portrait / Scope Monolith (Float32Array)
+      const canvas = document.getElementById('particle-canvas');
+      const fallbackSvg = document.getElementById('particle-fallback');
+      if (reducedMotion && canvas && fallbackSvg) {
+        canvas.classList.add('hidden');
+        fallbackSvg.classList.remove('hidden');
+      } else if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const COUNT = isSmallScreen ? 900 : 3200;
+        const posX = new Float32Array(COUNT);
+        const posY = new Float32Array(COUNT);
+        const homeX = new Float32Array(COUNT);
+        const homeY = new Float32Array(COUNT);
+        const velX = new Float32Array(COUNT);
+        const velY = new Float32Array(COUNT);
+        let mouseX = -9999;
+        let mouseY = -9999;
+
+        function initParticles() {
+          const rect = canvas.getBoundingClientRect();
+          const w = Math.max(rect.width || 640, 320);
+          const h = Math.max(rect.height || 480, 240);
+          canvas.width = w;
+          canvas.height = h;
+          const cx = w * 0.5;
+          const cy = h * 0.46;
+          const scale = Math.min(w, h) * 0.34;
+
+          for (let i = 0; i < COUNT; i++) {
+            const t = i / COUNT;
+            let tx = 0;
+            let ty = 0;
+            if (t < 0.48) {
+              // Architectural head / monolith sphere
+              const angle = (i * 2.399963) % (Math.PI * 2);
+              const r = Math.sqrt((t / 0.48)) * scale * 0.56;
+              tx = cx + Math.cos(angle) * r * 0.82;
+              ty = cy - scale * 0.32 + Math.sin(angle) * r;
+            } else if (t < 0.86) {
+              // Shoulders / plinth trapezoid
+              const u = ((t - 0.48) / 0.38) * 2 - 1;
+              const row = Math.sin(i * 12.9898) * 0.5 + 0.5;
+              const widthFactor = 0.65 + row * 0.55;
+              tx = cx + u * scale * widthFactor;
+              ty = cy + scale * (0.28 + row * 0.72);
+            } else {
+              // Scope reticle ring
+              const a = (i * 0.13);
+              tx = cx + Math.cos(a) * scale * 1.15;
+              ty = cy + Math.sin(a) * scale * 0.95;
+            }
+            homeX[i] = tx;
+            homeY[i] = ty;
+            posX[i] = tx;
+            posY[i] = ty;
+            velX[i] = 0;
+            velY[i] = 0;
+          }
+        }
+
+        function drawParticles() {
+          const w = canvas.width;
+          const h = canvas.height;
+          ctx.fillStyle = '#11100E';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#EDE8DF';
+
+          for (let i = 0; i < COUNT; i++) {
+            const dx = posX[i] - mouseX;
+            const dy = posY[i] - mouseY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 9000 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (95 - dist) * 0.08;
+              velX[i] += (dx / dist) * force - (dy / dist) * force * 0.35;
+              velY[i] += (dy / dist) * force + (dx / dist) * force * 0.35;
+            }
+            velX[i] += (homeX[i] - posX[i]) * 0.06;
+            velY[i] += (homeY[i] - posY[i]) * 0.06;
+            velX[i] *= 0.86;
+            velY[i] *= 0.86;
+            posX[i] += velX[i];
+            posY[i] += velY[i];
+            ctx.fillRect(posX[i], posY[i], 1.5, 1.5);
+          }
+          requestAnimationFrame(drawParticles);
+        }
+
+        initParticles();
+        drawParticles();
+        window.addEventListener('resize', initParticles);
+        canvas.addEventListener('mousemove', function (e) {
+          const r = canvas.getBoundingClientRect();
+          mouseX = e.clientX - r.left;
+          mouseY = e.clientY - r.top;
+        });
+        canvas.addEventListener('mouseleave', function () {
+          mouseX = -9999;
+          mouseY = -9999;
+        });
+      }
+
+      // 2. Scroll-Velocity Liquid Distortion Transition
+      const dispMap = document.getElementById('liquid-displacement');
+      const heroSection = document.getElementById('act-hero');
+      if (!reducedMotion && !isSmallScreen && dispMap && heroSection) {
+        let lastY = window.scrollY;
+        let currentScale = 0;
+        function updateLiquid() {
+          const dy = Math.abs(window.scrollY - lastY);
+          lastY = window.scrollY;
+          const target = Math.min(dy * 0.65, 24);
+          currentScale += (target - currentScale) * 0.18;
+          if (currentScale > 0.25) {
+            dispMap.setAttribute('scale', currentScale.toFixed(2));
+            heroSection.style.filter = 'url(#liquid-scroll-filter)';
+          } else {
+            heroSection.style.filter = 'none';
+          }
+          requestAnimationFrame(updateLiquid);
+        }
+        requestAnimationFrame(updateLiquid);
+      }
+
+      // 3. Frame-by-Frame 24fps Procedural ASCII Animation (Pauses offscreen)
+      const asciiStage = document.getElementById('ascii-stage');
+      const asciiCounter = document.getElementById('ascii-counter');
+      const asciiFrames = [
+        [
+          '  [CHAT_RAW] "build a modern site quickly" ~~~> ???   [PILLAR 01: AUTH]       [OK]',
+          '  [CHAT_RAW] "needs login + pdf export"    ---> [+]   [PILLAR 02: DATA]       [OK]',
+          '  [CHAT_RAW] "make it scalable asap"       ~~~> ???   [PILLAR 03: HOSTING]    [GAP]',
+          '  +---------------------------------------------+     [PILLAR 04: PAYMENTS]   [N/A]',
+          '  |  @%#*+=-:.  GROUNDED SCOPE MATRIX  .:-=+*#%@ |     [PILLAR 05: SLA]        [GAP]',
+          '  +---------------------------------------------+     [PILLAR 06: HANDOFF]    [OK]'
+        ].join('\n'),
+        [
+          '  [CHAT_RAW] "build a modern site quickly" ===> [!]   [PILLAR 01: AUTH]       [OK]',
+          '  [CHAT_RAW] "needs login + pdf export"    ===> [+]   [PILLAR 02: DATA]       [OK]',
+          '  [CHAT_RAW] "make it scalable asap"       ===> [!]   [PILLAR 03: HOSTING]    [GAP]',
+          '  +---------------------------------------------+     [PILLAR 04: PAYMENTS]   [N/A]',
+          '  |  .:-=+*#%@  GROUNDED SCOPE MATRIX  @%#*+=-:. |     [PILLAR 05: SLA]        [GAP]',
+          '  +---------------------------------------------+     [PILLAR 06: HANDOFF]    [OK]'
+        ].join('\n')
+      ];
+      if (asciiStage) {
+        asciiStage.textContent = asciiFrames[0];
+        let frameIdx = 3;
+        let asciiVisible = true;
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver(function (entries) {
+            asciiVisible = entries[0].isIntersecting;
+          });
+          obs.observe(asciiStage);
+        }
+        if (!reducedMotion) {
+          setInterval(function () {
+            if (!asciiVisible) return;
+            frameIdx = (frameIdx % 12) + 1;
+            asciiStage.textContent = asciiFrames[frameIdx % 2];
+            if (asciiCounter) {
+              asciiCounter.textContent = 'EVERY REQUIREMENT QUOTED · ' + String(frameIdx).padStart(2, '0') + '/12';
+            }
+          }, 420);
+        }
+      }
+
+      // 4. 3D Depth-Map Parallax Plate
+      const depthPlate = document.getElementById('depth-plate');
+      if (depthPlate && !reducedMotion) {
+        depthPlate.addEventListener('mousemove', function (e) {
+          const r = depthPlate.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          depthPlate.style.transform = 'rotateY(' + (nx * 10).toFixed(2) + 'deg) rotateX(' + (-ny * 8).toFixed(2) + 'deg)';
+        });
+        depthPlate.addEventListener('mouseleave', function () {
+          depthPlate.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // 5. Venom Magnetic Tendrils
+      const venomStage = document.getElementById('venom-stage');
+      const t1 = document.getElementById('tendril-1');
+      const t2 = document.getElementById('tendril-2');
+      const d2 = document.getElementById('tendril-drop-2');
+      if (venomStage && t1 && t2 && d2 && !reducedMotion) {
+        venomStage.addEventListener('mousemove', function (e) {
+          const r = venomStage.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 640;
+          const y = ((e.clientY - r.top) / r.height) * 224;
+          const cx = Math.max(120, Math.min(520, x));
+          const cy = Math.max(24, Math.min(200, y));
+          t2.setAttribute('d', 'M400 112 Q' + ((400 + cx) / 2).toFixed(0) + ' ' + ((112 + cy) / 2 - 14).toFixed(0) + ' ' + cx.toFixed(0) + ' ' + cy.toFixed(0));
+          d2.setAttribute('cx', cx.toFixed(0));
+          d2.setAttribute('cy', cy.toFixed(0));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

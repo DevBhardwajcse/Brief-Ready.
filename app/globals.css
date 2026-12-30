@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark Cinema Tokens */
+  --bg-cinema: rgb(12, 11, 10);
+  --bg-viewport: rgb(17, 16, 14);
+  --bg-dark-elevated: rgb(27, 25, 23);
+  --border-dark: rgb(39, 37, 34);
+  --ink-on-dark: rgb(237, 232, 223);
+  --ink-on-dark-muted: rgb(154, 149, 140);
+  --ink-hero-watermark: rgb(36, 34, 30);
+
+  /* Warm Archival Paper Tokens */
+  --bg-canvas: rgb(244, 241, 234);
+  --bg-subtle: rgb(234, 229, 218);
+  --bg-surface: rgb(251, 249, 245);
+  --border-hairline: rgb(212, 206, 194);
+  --border-strong: rgb(20, 19, 17);
+  --ink-primary: rgb(20, 19, 17);
+  --ink-secondary: rgb(87, 83, 78);
+  --ink-muted: rgb(120, 113, 108);
+
+  /* Semantic Audit Tokens */
+  --confirmed-ink: rgb(27, 94, 58);
+  --confirmed-bg: rgb(230, 240, 234);
+  --confirmed-border: rgb(183, 213, 196);
+
+  --unclear-ink: rgb(154, 91, 19);
+  --unclear-bg: rgb(247, 239, 226);
+  --unclear-border: rgb(226, 200, 160);
+
+  --missing-ink: rgb(158, 42, 43);
+  --missing-bg: rgb(248, 232, 232);
+  --missing-border: rgb(227, 184, 184);
+}
+
+@theme inline {
+  --color-cinema: var(--bg-cinema);
+  --color-viewport: var(--bg-viewport);
+  --color-dark-elevated: var(--bg-dark-elevated);
+  --color-border-dark: var(--border-dark);
+  --color-ink-on-dark: var(--ink-on-dark);
+  --color-ink-on-dark-muted: var(--ink-on-dark-muted);
+  --color-canvas: var(--bg-canvas);
+  --color-subtle: var(--bg-subtle);
+  --color-surface: var(--bg-surface);
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-confirmed-ink: var(--confirmed-ink);
+  --color-confirmed-bg: var(--confirmed-bg);
+  --color-confirmed-border: var(--confirmed-border);
+  --color-unclear-ink: var(--unclear-ink);
+  --color-unclear-bg: var(--unclear-bg);
+  --color-unclear-border: var(--unclear-border);
+  --color-missing-ink: var(--missing-ink);
+  --color-missing-bg: var(--missing-bg);
+  --color-missing-border: var(--missing-border);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cinema);
+  color: var(--ink-on-dark);
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+* {
+  box-shadow: none !important;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+.dark-focus:focus-visible {
+  outline: 2px solid var(--ink-on-dark);
+  outline-offset: 2px;
+}
+
+/* Evidence highlight marks */
+.evidence-mark-confirmed {
+  background-color: var(--confirmed-bg);
+  color: var(--confirmed-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--confirmed-ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.evidence-mark-unclear {
+  background-color: var(--unclear-bg);
+  color: var(--unclear-ink);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--unclear-ink);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.evidence-mark-active {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 1px;
+}
+
+/* Depth plate fallback perspective */
+.depth-plate-wrap {
+  perspective: 1200px;
+}
+
+.depth-plate-stack {
+  transform-style: preserve-3d;
+}
+
+.depth-z-1 {
+  transform: translateZ(16px);
+}
+
+.depth-z-2 {
+  transform: translateZ(34px);
+}
+
+.depth-z-3 {
+  transform: translateZ(52px);
+}
+
+@keyframes breathing-tilt {
+  0%, 100% {
+    transform: rotateY(-3deg) rotateX(1.5deg);
+  }
+  50% {
+    transform: rotateY(3deg) rotateX(-1.5deg);
+  }
+}
+
+.animate-breathing-tilt {
+  animation: breathing-tilt 8s ease-in-out infinite;
+}
+
+@keyframes ink-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-ink-pulse {
+  animation: ink-pulse 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Strict monochrome print specification sheet */
+.print-only {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    background: rgb(250, 249, 246) !important;
+    color: rgb(20, 19, 17) !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Minimal editorial scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+}
